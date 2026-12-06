@@ -4,7 +4,7 @@
     {
       "Effect": "Allow",
       "Principal": {
-        "Federated": "arn:aws:iam::137495817604:oidc-provider/token.actions.githubusercontent.com"
+        "Federated": "arn:aws:iam::613821465396:oidc-provider/token.actions.githubusercontent.com"
       },
       "Action": "sts:AssumeRoleWithWebIdentity",
       "Condition": {
@@ -12,10 +12,7 @@
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
         },
         "StringLike": {
-          "token.actions.githubusercontent.com:sub": [
-            "repo:langadeshubham009-bot/IES_Application:*",
-            "repo:langadeshubham009-bot@*/IES_Application@*:*"
-          ]
+          "token.actions.githubusercontent.com:sub": "repo:langadeshubham009-bot/IES_Application:*"
         }
       }
     }

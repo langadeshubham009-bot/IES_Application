@@ -4,12 +4,12 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "512",
   "memory": "1024",
-  "executionRoleArn": "arn:aws:iam::137495817604:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::137495817604:role/ecsTaskRole",
+  "executionRoleArn": "arn:aws:iam::613821465396:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::613821465396:role/ecsTaskRole",
   "containerDefinitions": [
     {
       "name": "ies-app",
-      "image": "137495817604.dkr.ecr.ap-south-1.amazonaws.com/ies-application:latest",
+      "image": "613821465396.dkr.ecr.ap-southeast-2.amazonaws.com/ies-application:latest",
       "portMappings": [
         {
           "containerPort": 8000,
@@ -20,7 +20,7 @@
       "environment": [
         { "name": "RUNNING_IN_CONTAINER", "value": "1" },
         { "name": "DEBUG", "value": "False" },
-        { "name": "DB_HOST", "value": "ies-db.ctakay2mo7sq.ap-south-1.rds.amazonaws.com" },
+        { "name": "DB_HOST", "value": "ies-db.clk6uumue3n8.ap-southeast-2.rds.amazonaws.com" },
         { "name": "DB_NAME", "value": "IES_DB" },
         { "name": "DB_USER", "value": "ies_app_user" },
         { "name": "ALLOWED_HOSTS", "value": "*" },
@@ -30,22 +30,22 @@
       "secrets": [
         {
           "name": "SECRET_KEY",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:ies/django-secret-key-O4gBuX"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:613821465396:secret:ies/django-secret-key-gJ3BBD"
         },
         {
           "name": "DB_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:db-connection-pass-0YXgzv:ies/db-password::"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:613821465396:secret:ies/db-password-r3UBuw"
         },
         {
           "name": "BI_SFTP_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:ap-south-1:137495817604:secret:ies/bi-sftp-password-QLmRAB"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:613821465396:secret:ies/bi-sftp-password-DtfVjP"
         }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/ies-application",
-          "awslogs-region": "ap-south-1",
+          "awslogs-region": "ap-southeast-2",
           "awslogs-stream-prefix": "ies"
         }
       },

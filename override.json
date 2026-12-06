@@ -1,0 +1,8 @@
+{
+  "containerOverrides": [
+    {
+      "name": "ies-app",
+      "command": ["sh", "-c", "mysql -h $DB_HOST -u $DB_USER -p$DB_PASSWORD --ssl-verify-server-cert=0 -e \"CREATE DATABASE IF NOT EXISTS IES_DB;\""]
+    }
+  ]
+}

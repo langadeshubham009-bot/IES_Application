@@ -1,0 +1,8 @@
+{
+  "containerOverrides": [
+    {
+      "name": "ies-app",
+      "command": ["python", "manage.py", "migrate"]
+    }
+  ]
+}

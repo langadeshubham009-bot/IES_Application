@@ -28,13 +28,16 @@ services:
       - .env
     environment:
       DB_HOST: db
+
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
     volumes:
+      - .:/app              # ← हे add करा
       - media_data:/app/media
+     # - media_data:/app/media # keep only this line when deploy on aws
 
 volumes:
   mysql_data:

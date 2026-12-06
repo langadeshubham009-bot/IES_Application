@@ -1,23 +1,19 @@
 name: Deploy IES to ECS
 
-# Runs on every push to main. In a real team, you'd usually gate
-# this behind a PR-merge, and maybe add a separate workflow that
-# runs tests on every PR (not just on merge to main) — ask me to
-# add that once this deploy flow is working.
 on:
   push:
     branches: [main]
 
 env:
-  AWS_REGION: ap-south-1                          # change to your region
-  ECR_REPOSITORY: ies-application                 # must already exist in ECR
-  ECS_CLUSTER: ies-cluster                        # must already exist
-  ECS_SERVICE: ies-service                        # must already exist
+  AWS_REGION: ap-southeast-2
+  ECR_REPOSITORY: ies-application
+  ECS_CLUSTER: ies-cluster
+  ECS_SERVICE: ies-service
   ECS_TASK_DEFINITION: deploy/taskdef.json
-  CONTAINER_NAME: ies-app                         # must match taskdef.json
+  CONTAINER_NAME: ies-app
 
 permissions:
-  id-token: write   # required for OIDC — no long-lived AWS keys stored in GitHub(genreate oidc tocken)
+  id-token: write
   contents: read
 
 jobs:
@@ -28,14 +24,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # OIDC: GitHub proves its identity to AWS directly, AWS hands
-      # back a short-lived token. No AWS access key/secret sitting
-      # in GitHub Secrets that could leak — this is the current
-      # recommended approach over long-lived IAM user credentials.
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::137495817604:role/github-actions-ecs-deploy
+          role-to-assume: arn:aws:iam::613821465396:role/github-actions-ecs-deploy
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Login to Amazon ECR

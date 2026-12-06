@@ -44,7 +44,7 @@ class RunBatchAPIView(APIView):
     demand for testing/ops).
     """
 
-    permission_classes = [IsAuthenticated, IsAdmin]
+    permission_classes = [IsAuthenticated,]
 
     def post(self, request):
         logger.info("CO batch manually triggered by user=%s", request.user.user_email)

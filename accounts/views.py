@@ -16,7 +16,7 @@ from .serializers import (
     PlanSerializer,
 )
 from .services import AccountService, PlanService, UserAuthService
-from .permissions import IsAdmin
+from .permissions import IsAdmin,IsCaseWorker
 
 
 class AccountViewSet(viewsets.ModelViewSet):
@@ -65,20 +65,9 @@ class PlanViewSet(viewsets.ModelViewSet):
 
     queryset = Plan.objects.filter(active_sw="Y").order_by("-created_date")
     serializer_class = PlanSerializer
-    permission_classes= [IsAuthenticated, IsAdmin]
+    permission_classes= [IsAuthenticated]
 
-    def perform_create(self, serializer):
-        PlanService.create_plan(serializer.validated_data, created_by_user=self.request.user)
-
-    def perform_update(self, serializer):
-        PlanService.update_plan(
-            serializer.instance.plan_id, serializer.validated_data, updated_by_user=self.request.user
-        )
-
-    def destroy(self, request, *args, **kwargs):
-        plan = self.get_object()
-        PlanService.deactivate_plan(plan.plan_id, updated_by_user=request.user)
-        return Response(status=status.HTTP_204_NO_CONTENT)
+   
 
 # login user
 class LoginAPIView(APIView):
