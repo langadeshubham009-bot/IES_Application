@@ -19,7 +19,7 @@ class UserManager(BaseUserManager):
         user.set_password(password)
         user.save(using=self._db)
         return user
-
+# admin user created
     def create_superuser(self, user_email, full_name, password=None, **extra_fields):
         extra_fields.setdefault("role_id", User.ROLE_ADMIN)
         extra_fields.setdefault("acc_status", User.ACC_STATUS_UNLOCKED)
