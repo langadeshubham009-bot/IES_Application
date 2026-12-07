@@ -32,7 +32,7 @@ urlpatterns = [
     path("api/ed/", include("ed.urls")),
     path("api/co/", include("co.urls")),
     path("api/bi/", include("bi.urls")),
-    path("health/", health_check),
+    path("healtht/", health_check),
 ]
  
 if settings.DEBUG:
